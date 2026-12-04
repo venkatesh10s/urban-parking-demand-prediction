@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parking Demand Forecasting | Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='default.css') }}">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <h2>xLSTM-Informer</h2>
+        </div>
+        <ul class="nav-links">
+            <li><a href="Predict">Forecast Engine</a></li>
+            <li><a href="Logout">Logout</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-container" style="align-items: flex-start; padding-top: 60px;">
+        <div class="glass-card" style="max-width: 1000px;">
+            <h1>Dashboard</h1>
+            
+            <div class="results-container">
+                {{ msg|safe }}
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <a href="Predict" style="text-decoration: none;">
+                    <button class="btn-primary" style="width: auto; padding: 10px 24px;">New Prediction</button>
+                </a>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

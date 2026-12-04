@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parking Demand Forecasting | Predict</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='default.css') }}">
+    
+    <script>
+        function validate(formObj) {
+            if (formObj.t1.value.trim() === "") {
+                alert("Please upload the test data CSV file.");
+                formObj.t1.focus();
+                return false;
+            }
+            return true;
+        }
+    </script>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <h2>xLSTM-Informer</h2>
+        </div>
+        <ul class="nav-links">
+            <li><a href="Predict" class="active">Forecast Engine</a></li>
+            <li><a href="Logout">Logout</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <div class="glass-card form-card">
+            <h1>Upload Data</h1>
+            <p>Upload your time-series CSV file to generate parking demand forecasts.</p>
+            
+            {% if msg %}
+            <div class="message-container">
+                {{ msg|safe }}
+            </div>
+            {% endif %}
+
+            <form name="f1" method="post" action="/PredictAction" enctype="multipart/form-data" onsubmit="return validate(this);">
+                <div class="input-group">
+                    <label for="t1">Test Data (CSV Format)</label>
+                    <input type="file" name="t1" id="t1" class="input-field" accept=".csv" />
+                </div>
+
+                <button type="submit" class="btn-primary">Generate Forecast</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

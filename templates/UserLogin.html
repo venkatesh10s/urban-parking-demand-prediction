@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parking Demand Forecasting | Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='default.css') }}">
+    
+    <!-- Client-side validation -->
+    <script>
+        function validate(formObj) {
+            if (formObj.t1.value.trim() === "") {
+                alert("Please enter a username.");
+                formObj.t1.focus();
+                return false;
+            }
+            if (formObj.t2.value.trim() === "") {
+                alert("Please enter a password.");
+                formObj.t2.focus();
+                return false;
+            }
+            return true;
+        }
+    </script>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <h2>xLSTM-Informer</h2>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index">Home</a></li>
+            <li><a href="UserLogin" class="active">Login</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <div class="glass-card login-card">
+            <h1>Login</h1>
+            <p>Sign in to access the forecasting terminal.</p>
+            
+            {% if msg %}
+            <div class="message-container">
+                {{ msg|safe }}
+            </div>
+            {% endif %}
+
+            <form name="f1" method="post" action="/UserLoginAction" onsubmit="return validate(this);">
+                <div class="input-group">
+                    <label for="t1">Username</label>
+                    <input type="text" name="t1" id="t1" class="input-field" placeholder="Enter your username" autocomplete="off" />
+                </div>
+                
+                <div class="input-group">
+                    <label for="t2">Password</label>
+                    <input type="password" name="t2" id="t2" class="input-field" placeholder="Enter your password" />
+                </div>
+
+                <button type="submit" class="btn-primary">Sign In</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>
